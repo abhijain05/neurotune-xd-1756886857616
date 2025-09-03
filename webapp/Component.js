@@ -10,16 +10,17 @@ sap.ui.define([
     },
 
     /**
-     * The component is initialized by UI5 automatically during the startup of the app
+     * Initialization of the component
+     * @returns {sap.ui.core.UIComponent} the UI component
      */
     init: function () {
       // Call the base component's init function
       UIComponent.prototype.init.apply(this, arguments);
 
-      // Set device model
-      this.setModel(new sap.ui.model.json.JSONModel(sap.ui.Device), "device");
+      // Set the device model
+      this.setModel(new sap.ui.model.json.JSONModel(Device), "device");
 
-      // Initialize the router for navigation
+      // Enable routing
       this.getRouter().initialize();
     }
   });
