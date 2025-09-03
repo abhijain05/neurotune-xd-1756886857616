@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="FeedbackView">
+    <Title>Feedback System</Title>
+    <FormContainer id="formContainer">
+      <FormElement id="formElementName">
+        <Label id="labelName" text="Your Name"/>
+        <InputField id="inputFieldName" value="{/data/name}"/>
+      </FormElement>
+      <FormElement id="formElementEmail">
+        <Label id="labelEmail" text="Your Email"/>
+        <InputField id="inputFieldEmail" value="{/data/email}"/>
+      </FormElement>
+      <FormElement id="formElementFeedback">
+        <Label id="labelFeedback" text="Your Feedback"/>
+        <InputField id="inputFieldFeedback" value="{/data/feedback}" multiline="true" numberOfLines="5"/>
+      </FormElement>
+      <FormElement id="formElementRating">
+        <Label id="labelRating" text="Rating (1-5)"/>
+        <DropDownByIndex id="dropDownRating" value="{/data/rating}" >
+          <items>
+            <item text="1"/>
+            <item text="2"/>
+            <item text="3"/>
+            <item text="4"/>
+            <item text="5"/>
+          </items>
+        </DropDownByIndex>
+      </FormElement>
+      <Button id="buttonSubmit" text="Submit" press="onSubmit"/>
+      <MessageArea id="messageArea"/>
+    </FormContainer>
+  </View>
+  <Controller name="FeedbackViewController">
+    <!-- Methods -->
+    <method name="onSubmit">
+      <!--Implementation to handle submission of feedback data.  This would typically involve saving the data to a database or other persistent storage.-->
+      <source>
+        <![CDATA[
+          // Get data from input fields
+          String name = wdContext.currentFeedback().getName();
+          String email = wdContext.currentFeedback().getEmail();
+          String feedback = wdContext.currentFeedback().getFeedback();
+          int rating = wdContext.currentFeedback().getRating();
+
+          // Perform data validation (e.g., check for empty fields)
+
+          // Save data (replace with your actual data saving logic)
+          // ... your data persistence code here ...
+
+          // Show success message
+          wdComponentAPI.getMessageManager().reportSuccess("Feedback submitted successfully!");
+
+          // Clear input fields
+          wdContext.currentFeedback().setName("");
+          wdContext.currentFeedback().setEmail("");
+          wdContext.currentFeedback().setFeedback("");
+          wdContext.currentFeedback().setRating(1); // Reset rating to 1
+
+        ]]>
+      </source>
+    </method>
+  </Controller>
+</WebDynpro>

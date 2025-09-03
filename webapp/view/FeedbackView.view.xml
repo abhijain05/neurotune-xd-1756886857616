@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.FeedbackView"
+  displayBlock="true">
+  <Page title="FeedbackView" enableScrolling="true">
+    <content>
+      <Page id="page_sfc94odc" title="Feedback">
+        <form:SimpleForm id="simpleform_kszleou1" editable="true" layout="ResponsiveGridLayout">
+          <Label id="label_i7xtdguq" text="Your Name"/>
+          <Input id="input_esgz83w4" placeholder="Your Name" value="{/yourname}"/>
+          <Label id="label_d392s8t3" text="Your Email"/>
+          <Input id="input_ac0bh1zl" placeholder="Your Email" value="{/youremail}"/>
+          <Label id="label_nwpvhhkj" text="Your Feedback"/>
+          <Input id="input_ie4awy6f" placeholder="Your Feedback" value="{/yourfeedback}"/>
+          <Label id="label_016nd3cz" text="Rating (1-5)"/>
+          <Button id="button_897gzayj" text="Submit" type="Emphasized"/>
+        </form:SimpleForm>
+      </Page>
+    </content>
+  </Page>
+</mvc:View>
